@@ -31,25 +31,24 @@ margin:0;
 font-family:Inter,Hind,sans-serif;
 color:var(--ink);
 background:var(--bg);
-line-height:1.65
+line-height:1.65;
 }
 a{text-decoration:none;color:inherit}
 .wrap{width:min(1160px,92%);margin:auto}
 
-/* ===== COLOURFUL HEADER ===== */
-header{
+/* ================= HEADER ================= */
+
+header.main-header{
 position:sticky;
 top:0;
-z-index:20;
-background:linear-gradient(110deg,#ffffff 0%,#e7f5ff 48%,#d9faff 100%);
-backdrop-filter:blur(14px);
-border-bottom:2px solid #b9dff5;
-box-shadow:0 5px 20px #315efb10;
+z-index:100;
+background:linear-gradient(110deg,#c8e5ff 0%,#bdeaff 35%,#d8d5ff 70%,#b8f4ed 100%) !important;
+border-bottom:3px solid #315efb !important;
+box-shadow:0 5px 22px #315efb25;
 }
 
 .nav{
-min-height:170px;
-height:auto;
+min-height:130px;
 display:flex;
 align-items:center;
 justify-content:space-between;
@@ -67,32 +66,31 @@ font-size:18px;
 flex-shrink:0;
 }
 
-.logo{
-width:44px;
-height:44px;
-border-radius:14px;
-background:linear-gradient(135deg,var(--blue),var(--cyan));
-display:grid;
-place-items:center;
-color:white;
-font-weight:900;
-box-shadow:0 8px 20px #315efb44;
-}
-
-/* REAL CMC LOGO - 4 CM */
-.cmc-logo-big{
-width:4cm !important;
-height:4cm !important;
-min-width:4cm !important;
-max-width:4cm !important;
-object-fit:contain !important;
-display:block !important;
+/* केवल असली CMC LOGO */
+.main-cmc-logo{
+width:4cm;
+height:4cm;
+min-width:4cm;
+object-fit:contain;
+object-position:center;
+display:block;
 border-radius:50%;
-background:#fff;
+background:white;
+padding:3px;
 border:2px solid #d6ad42;
-padding:2px;
 box-shadow:0 5px 18px #315efb25;
 flex-shrink:0;
+}
+
+/* पुराने नीले CMC लोगो को हटाना */
+header .logo{
+display:none !important;
+}
+
+.brand small{
+font-size:10px;
+color:#526079;
+letter-spacing:1px;
 }
 
 .links{
@@ -101,8 +99,9 @@ align-items:center;
 gap:25px;
 font-size:14px;
 font-weight:600;
-color:#4d5871;
+color:#34415e;
 }
+
 .links a:hover{color:var(--blue)}
 
 .btn{
@@ -122,21 +121,23 @@ transition:.2s;
 }
 .btn:hover{transform:translateY(-2px)}
 .btn.light{background:white;color:var(--blue);box-shadow:none}
-.menu{display:none}
 
-/* HERO */
+/* ================= HERO ================= */
+
 .hero{
 padding:70px 0 58px;
 background:
 radial-gradient(circle at 85% 10%,#d9f7fa 0,transparent 28%),
 linear-gradient(130deg,#f7f9ff,#edf3ff);
 }
+
 .hero-grid{
 display:grid;
 grid-template-columns:1.05fr .95fr;
 gap:48px;
 align-items:center;
 }
+
 .eyebrow{
 display:inline-flex;
 align-items:center;
@@ -148,6 +149,7 @@ border-radius:30px;
 font-size:13px;
 font-weight:800;
 }
+
 .hero h1{
 font-size:clamp(38px,5vw,60px);
 line-height:1.13;
@@ -155,11 +157,13 @@ letter-spacing:-1.8px;
 color:var(--navy);
 margin:20px 0;
 }
+
 .hero h1 span{color:var(--blue)}
 .hero p{font-size:17px;color:var(--muted);max-width:560px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}
 .trust{display:flex;gap:22px;flex-wrap:wrap;color:#526079;font-size:13px;font-weight:600}
 .trust span:before{content:"✓";color:#0cae91;font-weight:900;margin-right:7px}
+
 .hero-art{position:relative}
 .hero-art img{
 width:100%;
@@ -168,6 +172,7 @@ object-fit:cover;
 border-radius:28px;
 box-shadow:var(--shadow);
 }
+
 .float{
 position:absolute;
 background:white;
@@ -180,25 +185,61 @@ font-weight:700;
 .float.one{left:-22px;bottom:28px}
 .float.two{right:-15px;top:25px;color:var(--blue)}
 
-/* STATS */
-.stats{margin-top:-1px;background:white;border-bottom:1px solid var(--line)}
+/* ================= STATS ================= */
+
+.stats{
+margin-top:-1px;
+background:white;
+border-bottom:1px solid var(--line);
+}
+
 .statgrid{
 display:grid;
 grid-template-columns:repeat(3,1fr);
 padding:22px 0;
 text-align:center;
 }
-.statgrid strong{display:block;color:var(--navy);font-size:22px}
+
+.statgrid strong{
+display:block;
+color:var(--navy);
+font-size:22px;
+}
 .statgrid span{font-size:13px;color:var(--muted)}
 
 section{padding:76px 0}
-.section-head{text-align:center;max-width:700px;margin:0 auto 38px}
-.kicker{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
-.section-head h2{font-size:clamp(28px,3vw,39px);line-height:1.2;color:var(--navy);margin:10px 0}
+
+.section-head{
+text-align:center;
+max-width:700px;
+margin:0 auto 38px;
+}
+
+.kicker{
+color:var(--blue);
+font-size:12px;
+font-weight:800;
+letter-spacing:1.4px;
+text-transform:uppercase;
+}
+
+.section-head h2{
+font-size:clamp(28px,3vw,39px);
+line-height:1.2;
+color:var(--navy);
+margin:10px 0;
+}
+
 .section-head p{color:var(--muted);margin:0}
 
-/* COURSES */
-.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+/* ================= COURSES ================= */
+
+.course-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
 .course{
 background:white;
 border:1px solid var(--line);
@@ -208,39 +249,52 @@ box-shadow:var(--shadow);
 display:flex;
 flex-direction:column;
 }
+
 .course .ico{
-width:52px;height:52px;
+width:52px;
+height:52px;
 border-radius:15px;
 background:#edf1ff;
 display:grid;
 place-items:center;
 font-size:25px;
 }
-.course h3{margin:16px 0 5px;color:var(--navy);font-size:21px}
+
+.course h3{
+margin:16px 0 5px;
+color:var(--navy);
+font-size:21px;
+}
+
 .duration{font-size:12px;color:var(--blue);font-weight:800}
 .course p{color:var(--muted);font-size:14px}
 .course ul{padding-left:19px;color:#46516a;font-size:14px;flex:1}
 .course li{margin:5px 0}
 .course a{margin-top:12px}
 
-/* SYLLABUS */
+/* ================= SYLLABUS ================= */
+
 .syllabus{background:white}
+
 .syllabus-grid{
 display:grid;
 grid-template-columns:.8fr 1.2fr;
 gap:35px;
 align-items:start;
 }
+
 .syllabus-side{
 background:linear-gradient(145deg,var(--navy),#263f82);
 color:white;
 border-radius:24px;
 padding:30px;
 position:sticky;
-top:190px;
+top:150px;
 }
+
 .syllabus-side h3{font-size:25px;line-height:1.25;margin:10px 0}
 .syllabus-side p{color:#d4def8}
+
 .syllabus-side img{
 width:100%;
 height:175px;
@@ -248,6 +302,7 @@ object-fit:cover;
 border-radius:15px;
 margin-top:12px;
 }
+
 .module{
 border:1px solid var(--line);
 border-radius:16px;
@@ -255,6 +310,7 @@ background:#fff;
 margin-bottom:13px;
 overflow:hidden;
 }
+
 .module summary{
 padding:17px 20px;
 cursor:pointer;
@@ -262,55 +318,97 @@ font-weight:800;
 color:var(--navy);
 list-style:none;
 }
+
 .module summary:after{content:"＋";float:right;color:var(--blue)}
 .module[open] summary:after{content:"−"}
 .module .inside{padding:0 20px 18px;color:var(--muted);font-size:14px}
 .inside ul{margin:4px 0;padding-left:20px}
 
-/* LEARNING METHOD */
-.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+/* ================= ABOUT ================= */
+
+.method-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+
 .method{
 padding:24px;
 background:white;
 border:1px solid var(--line);
 border-radius:18px;
 }
-.method b{display:block;color:var(--navy);font-size:17px;margin:9px 0}
+
+.method b{
+display:block;
+color:var(--navy);
+font-size:17px;
+margin:9px 0;
+}
+
 .method p{margin:0;color:var(--muted);font-size:14px}
 .method .ico{font-size:27px}
 
-/* YOUTUBE */
+/* ================= YOUTUBE ================= */
+
 .youtube{
 background:linear-gradient(130deg,#101d42,#1e3470);
 color:white;
 overflow:hidden;
 }
+
 .youtube .section-head h2{color:white}
 .youtube .section-head p{color:#c8d4f1}
-.yt-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+
+.yt-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+}
+
 .yt-card{
 background:#ffffff12;
 border:1px solid #ffffff25;
 border-radius:22px;
 overflow:hidden;
 }
+
 .yt-card img{width:100%;height:220px;object-fit:cover}
 .yt-content{padding:23px}
 .yt-content h3{margin:0 0 8px;font-size:22px}
 .yt-content p{color:#d3dcf4;font-size:14px}
 .yt-content .btn{background:#ff3447;box-shadow:none}
 
-/* ADMISSION */
+/* ================= ADMISSION ================= */
+
 .admission-grid{
 display:grid;
 grid-template-columns:1fr 1fr;
 gap:35px;
 align-items:center;
 }
-.admission-copy h2{font-size:38px;line-height:1.2;color:var(--navy)}
+
+.admission-copy h2{
+font-size:38px;
+line-height:1.2;
+color:var(--navy);
+}
+
 .admission-copy p{color:var(--muted)}
-.contact-points{display:grid;gap:12px;margin-top:22px}
-.contact-points div{display:flex;gap:12px;align-items:center;font-weight:600}
+
+.contact-points{
+display:grid;
+gap:12px;
+margin-top:22px;
+}
+
+.contact-points div{
+display:flex;
+gap:12px;
+align-items:center;
+font-weight:600;
+}
+
 .formbox{
 background:white;
 padding:28px;
@@ -318,7 +416,9 @@ border:1px solid var(--line);
 border-radius:22px;
 box-shadow:var(--shadow);
 }
+
 .formbox h3{margin:0 0 15px;color:var(--navy)}
+
 input,select{
 width:100%;
 padding:14px 15px;
@@ -328,50 +428,97 @@ border-radius:11px;
 font:inherit;
 background:#fbfcff;
 }
-input:focus,select:focus{outline:2px solid #b9c8ff;border-color:var(--blue)}
+
+input:focus,select:focus{
+outline:2px solid #b9c8ff;
+border-color:var(--blue);
+}
+
 .formbox button{width:100%;margin-top:10px}
 .note{font-size:12px;color:var(--muted)}
 
-/* FOOTER */
+/* ================= FOOTER ================= */
+
 footer{
 background:#0b1532;
 color:#dbe4ff;
 padding:42px 0 25px;
 }
+
 .footgrid{
 display:grid;
 grid-template-columns:1.2fr 1fr 1fr;
 gap:30px;
 }
+
 .footgrid h3,.footgrid h4{color:white}
 .footgrid p,.footgrid a{font-size:14px;color:#c1cce8}
-.footer-cmc-logo{
-width:75px;
-height:75px;
+
+/* FOOTER LOGO CENTER */
+.foot-brand{
+display:flex;
+flex-direction:column;
+align-items:center;
+text-align:center;
+}
+
+.footer-main-logo{
+width:4cm;
+height:4cm;
 object-fit:contain;
+object-position:center;
+display:block;
+margin:0 auto 15px;
 border-radius:50%;
 background:white;
-padding:2px;
+padding:3px;
 border:2px solid #d6ad42;
-flex-shrink:0;
 }
+
+.foot-brand h3{
+color:white;
+text-align:center;
+margin:5px 0;
+}
+
+.foot-brand p{
+color:#c1cce8;
+text-align:center;
+max-width:380px;
+}
+
 .footbottom{
 border-top:1px solid #ffffff20;
 margin-top:28px;
 padding-top:18px;
 font-size:12px;
 color:#aebbdc;
+text-align:center;
 }
 
-/* RESPONSIVE */
+/* ================= RESPONSIVE ================= */
+
 @media(max-width:800px){
+
+.main-header .nav{
+flex-wrap:wrap;
+justify-content:center;
+padding:12px 0;
+}
+
 .links{display:none}
-.menu{display:block}
-.hero-grid,.syllabus-grid,.admission-grid{grid-template-columns:1fr}
+
+.hero-grid,
+.syllabus-grid,
+.admission-grid{
+grid-template-columns:1fr;
+}
+
 .hero{padding-top:45px}
 .hero-art img{height:290px}
 .float.one{left:5px}
 .float.two{right:5px}
+
 .course-grid{grid-template-columns:repeat(2,1fr)}
 .method-grid{grid-template-columns:1fr}
 .syllabus-side{position:static}
@@ -379,25 +526,43 @@ color:#aebbdc;
 }
 
 @media(max-width:540px){
+
 .nav{
-min-height:125px;
+min-height:115px;
 gap:8px;
 }
-.brand{font-size:13px;gap:9px}
-.cmc-logo-big{
-width:4cm !important;
-height:4cm !important;
-min-width:4cm !important;
-max-width:4cm !important;
+
+.brand{
+font-size:13px;
+gap:9px;
 }
-.brand small{font-size:9px !important}
-.nav>.btn{padding:9px 10px;font-size:11px}
+
+.main-cmc-logo{
+width:3cm;
+height:3cm;
+min-width:3cm;
+}
+
+.brand small{font-size:9px}
+
+.nav>.btn{
+padding:9px 10px;
+font-size:11px;
+}
+
 .hero h1{font-size:39px}
 .hero p{font-size:15px}
+
 .statgrid{gap:8px}
 .statgrid strong{font-size:18px}
 .statgrid span{font-size:11px}
-.course-grid,.yt-grid,.footgrid{grid-template-columns:1fr}
+
+.course-grid,
+.yt-grid,
+.footgrid{
+grid-template-columns:1fr;
+}
+
 section{padding:58px 0}
 .course{padding:21px}
 .admission-copy h2{font-size:31px}
@@ -408,17 +573,14 @@ section{padding:58px 0}
 <body>
 
 <!-- HEADER -->
-<header>
+<header class="main-header">
 <div class="wrap nav">
 
 <a class="brand" href="#">
-<img class="cmc-logo-big" src="./cmc-logo.webp" alt="CMC Computer Education Logo">
-
+<img src="./cmc-logo.webp" class="main-cmc-logo" alt="CMC Logo">
 <span>
 CMC COMPUTER EDUCATION<br>
-<small style="font-size:10px;color:#77829a;letter-spacing:1px">
-LAURIA • LEARN & GROW
-</small>
+<small>LAURIA • LEARN & GROW</small>
 </span>
 </a>
 
@@ -456,10 +618,7 @@ LAURIA • LEARN & GROW
 
 <div class="hero-actions">
 <a class="btn" href="#courses">Explore Courses →</a>
-
-<a class="btn light" href="https://wa.me/918340748532?text=Namaste%2C%20mujhe%20CMC%20Computer%20Education%20ke%20courses%20ki%20jankari%20chahiye." target="_blank">
-WhatsApp पर पूछें
-</a>
+<a class="btn light" href="https://wa.me/918340748532?text=Namaste%2C%20mujhe%20CMC%20Computer%20Education%20ke%20courses%20ki%20jankari%20chahiye." target="_blank">WhatsApp पर पूछें</a>
 </div>
 
 <div class="trust">
@@ -471,7 +630,6 @@ WhatsApp पर पूछें
 
 <div class="hero-art">
 <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=85" alt="Students learning computer">
-
 <div class="float one">💻 सीखें • अभ्यास करें • आगे बढ़ें</div>
 <div class="float two">✦ Computer + AI Skills</div>
 </div>
@@ -809,11 +967,10 @@ Channel: <strong>@CMCCoachingCentre</strong> • चैनल को Subscribe �
 
 <div class="footgrid">
 
-<div>
-<div class="brand" style="color:white">
-<img class="footer-cmc-logo" src="./cmc-logo.webp" alt="CMC Computer Education Logo">
-<span>CMC COMPUTER EDUCATION</span>
-</div>
+<!-- एक ही असली लोगो, सेंटर में -->
+<div class="foot-brand">
+<img src="./cmc-logo.webp" alt="CMC Computer Education Logo" class="footer-main-logo">
+<h3>CMC COMPUTER EDUCATION</h3>
 <p>कंप्यूटर शिक्षा, डिजिटल स्किल्स और विद्यार्थियों के उज्ज्वल भविष्य की ओर एक कदम।</p>
 </div>
 
@@ -840,7 +997,7 @@ Channel: <strong>@CMCCoachingCentre</strong> • चैनल को Subscribe �
 </div>
 </footer>
 
-<!-- ADMISSION FORM WHATSAPP SCRIPT -->
+<!-- WHATSAPP ENQUIRY SCRIPT -->
 <script>
 document.getElementById('enquiry').addEventListener('submit',function(e){
 
@@ -857,7 +1014,10 @@ return;
 
 const msg=`नमस्ते CMC Computer Education, मेरा नाम ${name} है। मेरा मोबाइल नंबर ${mobile} है। मुझे ${course} के बारे में जानकारी चाहिए।`;
 
-window.open('https://wa.me/918340748532?text='+encodeURIComponent(msg),'_blank');
+window.open(
+'https://wa.me/918340748532?text='+encodeURIComponent(msg),
+'_blank'
+);
 
 });
 </script>
