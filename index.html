@@ -51,4 +51,352 @@ footer{background:#0b1532;color:#dbe4ff;padding:42px 0 25px}.footgrid{display:gr
 <footer><div class="wrap"><div class="footgrid"><div><div class="brand" style="color:white"><span class="logo">CMC</span><span>CMC COMPUTER EDUCATION</span></div><p>कंप्यूटर शिक्षा, डिजिटल स्किल्स और विद्यार्थियों के उज्ज्वल भविष्य की ओर एक कदम।</p></div><div><h4>Quick Links</h4><p><a href="#courses">हमारे कोर्स</a></p><p><a href="#syllabus">Course Syllabus</a></p><p><a href="#youtube">Class 9th & 10th YouTube</a></p></div><div><h4>Contact Us</h4><p>Naya Tola, Lauria, Bihar</p><p><a href="https://wa.me/918340748532" target="_blank">WhatsApp: 8340748532</a></p><p><a href="https://www.youtube.com/@CMCCoachingCentre" target="_blank">@CMCCoachingCentre</a></p></div></div><div class="footbottom">© 2026 CMC Computer Education, Lauria. All rights reserved.</div></div></footer>
 <script>
 document.getElementById('enquiry').addEventListener('submit',function(e){e.preventDefault();const name=document.getElementById('name').value.trim(),mobile=document.getElementById('mobile').value.trim(),course=document.getElementById('course').value;if(!/^[0-9]{10}$/.test(mobile)){alert('कृपया 10 अंकों का मोबाइल नंबर लिखें।');return;}const msg=`नमस्ते CMC Computer Education, मेरा नाम ${name} है। मेरा मोबाइल नंबर ${mobile} है। मुझे ${course} के बारे में जानकारी चाहिए।`;window.open('https://wa.me/918340748532?text='+encodeURIComponent(msg),'_blank');});
-</script></body></html>
+</script>
+<!-- CLASS 10TH ONLINE TEST SECTION START -->
+<style>
+.class10-test {
+  padding: 65px 0;
+  background: #f0f5ff;
+  font-family: Inter, Hind, sans-serif;
+}
+.class10-test .test-wrap {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+.class10-test .test-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+.class10-test h2 {
+  color: #101d42;
+  font-size: 34px;
+}
+.class10-test .test-heading p {
+  color: #68738a;
+}
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.subject-card {
+  background: white;
+  border: 1px solid #e5eaf5;
+  padding: 23px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px #172b5910;
+}
+.subject-card .subject-icon {
+  font-size: 35px;
+}
+.subject-card h3 {
+  color: #101d42;
+  margin: 10px 0;
+}
+.subject-card p {
+  color: #68738a;
+  font-size: 14px;
+}
+.test-btn {
+  background: #315efb;
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+}
+.test-btn:hover {
+  background: #101d42;
+}
+.test-area {
+  display: none;
+  background: white;
+  margin-top: 30px;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px #172b5915;
+}
+.question {
+  padding: 17px 0;
+  border-bottom: 1px solid #e5eaf5;
+}
+.question p {
+  font-weight: 700;
+  color: #17213b;
+}
+.question label {
+  display: block;
+  padding: 8px;
+  cursor: pointer;
+  color: #46516a;
+}
+.test-result {
+  display: none;
+  background: #e7edff;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 14px;
+  text-align: center;
+}
+@media(max-width:700px) {
+  .subject-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+  .class10-test h2 {
+    font-size: 27px;
+  }
+}
+@media(max-width:450px) {
+  .subject-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<section class="class10-test" id="class10test">
+<div class="test-wrap">
+
+  <div class="test-heading">
+    <span style="color:#315efb;font-weight:800">
+      ONLINE TEST SERIES
+    </span>
+    <h2>Class 10th All Subjects Test</h2>
+    <p>बिहार बोर्ड कक्षा 10वीं के सभी विषयों की ऑनलाइन टेस्ट सीरीज। अपनी तैयारी जाँचें और अपना रिजल्ट देखें।</p>
+  </div>
+
+  <div class="subject-grid">
+
+    <div class="subject-card">
+      <div class="subject-icon">📕</div>
+      <h3>हिंदी टेस्ट</h3>
+      <p>Hindi Online Practice Test</p>
+      <button class="test-btn" onclick="startClass10Test('hindi')">टेस्ट शुरू करें →</button>
+    </div>
+
+    <div class="subject-card">
+      <div class="subject-icon">📘</div>
+      <h3>अंग्रेजी टेस्ट</h3>
+      <p>English Online Practice Test</p>
+      <button class="test-btn" onclick="startClass10Test('english')">टेस्ट शुरू करें →</button>
+    </div>
+
+    <div class="subject-card">
+      <div class="subject-icon">📐</div>
+      <h3>गणित टेस्ट</h3>
+      <p>Mathematics Online Test</p>
+      <button class="test-btn" onclick="startClass10Test('math')">टेस्ट शुरू करें →</button>
+    </div>
+
+    <div class="subject-card">
+      <div class="subject-icon">🔬</div>
+      <h3>विज्ञान टेस्ट</h3>
+      <p>Science Online Practice Test</p>
+      <button class="test-btn" onclick="startClass10Test('science')">टेस्ट शुरू करें →</button>
+    </div>
+
+    <div class="subject-card">
+      <div class="subject-icon">🌍</div>
+      <h3>सामाजिक विज्ञान टेस्ट</h3>
+      <p>Social Science Online Test</p>
+      <button class="test-btn" onclick="startClass10Test('social')">टेस्ट शुरू करें →</button>
+    </div>
+
+    <div class="subject-card">
+      <div class="subject-icon">📚</div>
+      <h3>संस्कृत टेस्ट</h3>
+      <p>Sanskrit Online Practice Test</p>
+      <button class="test-btn" onclick="startClass10Test('sanskrit')">टेस्ट शुरू करें →</button>
+    </div>
+
+  </div>
+
+  <div class="test-area" id="class10TestArea">
+    <h2 id="testTitle">Online Test</h2>
+    <p id="testCount"></p>
+    <div id="testQuestions"></div>
+
+    <button class="test-btn" onclick="submitClass10Test()">
+      Submit Test & देखें Result
+    </button>
+
+    <div class="test-result" id="class10Result"></div>
+
+    <button class="test-btn" style="margin-top:15px;background:#68738a"
+      onclick="closeClass10Test()">
+      वापस जाएँ
+    </button>
+  </div>
+
+</div>
+</section>
+
+<script>
+const class10Questions = {
+
+  hindi: [
+    {q:"हिंदी दिवस कब मनाया जाता है?",
+     o:["14 सितंबर","15 अगस्त","26 जनवरी","2 अक्टूबर"],a:0},
+    {q:"'कमल' का पर्यायवाची शब्द कौन सा है?",
+     o:["पंकज","पर्वत","आकाश","पवन"],a:0},
+    {q:"संज्ञा किसे कहते हैं?",
+     o:["नाम बताने वाले शब्द","काम बताने वाले शब्द","गुण बताने वाले शब्द","इनमें से कोई नहीं"],a:0}
+  ],
+
+  english: [
+    {q:"What is the plural of Child?",
+     o:["Childs","Children","Childes","Childrens"],a:1},
+    {q:"Choose the correct article: ___ apple.",
+     o:["A","An","The","No article"],a:1},
+    {q:"What is the past tense of Go?",
+     o:["Goed","Going","Went","Gone"],a:2}
+  ],
+
+  math: [
+    {q:"2 + 5 × 2 का मान क्या होगा?",
+     o:["14","12","9","10"],a:0},
+    {q:"√144 का मान क्या है?",
+     o:["10","11","12","14"],a:2},
+    {q:"एक त्रिभुज के तीनों कोणों का योग कितना होता है?",
+     o:["90°","180°","270°","360°"],a:1}
+  ],
+
+  science: [
+    {q:"पानी का रासायनिक सूत्र क्या है?",
+     o:["CO2","H2O","O2","NaCl"],a:1},
+    {q:"प्रकाश संश्लेषण किसमें होता है?",
+     o:["जड़","पत्ती","फूल","फल"],a:1},
+    {q:"विद्युत धारा की SI इकाई क्या है?",
+     o:["वोल्ट","ओम","एम्पियर","वाट"],a:2}
+  ],
+
+  social: [
+    {q:"भारत का संविधान कब लागू हुआ?",
+     o:["15 अगस्त 1947","26 जनवरी 1950","2 अक्टूबर 1950","26 नवंबर 1949"],a:1},
+    {q:"भारत की राजधानी क्या है?",
+     o:["मुंबई","पटना","नई दिल्ली","कोलकाता"],a:2},
+    {q:"चंपारण सत्याग्रह कब हुआ था?",
+     o:["1917","1920","1930","1942"],a:0}
+  ],
+
+  sanskrit: [
+    {q:"'रामः' शब्द में कौन सी विभक्ति है?",
+     o:["प्रथमा","द्वितीया","तृतीया","चतुर्थी"],a:0},
+    {q:"'फलम्' का बहुवचन क्या है?",
+     o:["फले","फलानि","फलाः","फलस्य"],a:1},
+    {q:"'गच्छति' का अर्थ क्या है?",
+     o:["खाता है","जाता है","पढ़ता है","लिखता है"],a:1}
+  ]
+};
+
+const class10Names = {
+  hindi:"हिंदी",
+  english:"अंग्रेजी",
+  math:"गणित",
+  science:"विज्ञान",
+  social:"सामाजिक विज्ञान",
+  sanskrit:"संस्कृत"
+};
+
+let activeClass10Subject = "";
+
+function startClass10Test(subject) {
+
+  activeClass10Subject = subject;
+
+  const questions = class10Questions[subject];
+
+  document.getElementById("class10TestArea").style.display="block";
+  document.getElementById("class10Result").style.display="none";
+
+  document.getElementById("testTitle").innerText =
+    class10Names[subject] + " Online Test";
+
+  document.getElementById("testCount").innerText =
+    "कुल प्रश्न: " + questions.length + " | प्रत्येक प्रश्न 1 अंक";
+
+  let html = "";
+
+  questions.forEach((q,i) => {
+
+    html += `
+      <div class="question">
+        <p>प्रश्न ${i+1}. ${q.q}</p>
+        ${q.o.map((option,j) => `
+          <label>
+            <input type="radio" name="class10q${i}" value="${j}">
+            ${option}
+          </label>
+        `).join("")}
+      </div>
+    `;
+
+  });
+
+  document.getElementById("testQuestions").innerHTML = html;
+
+  document.getElementById("class10TestArea").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+
+function submitClass10Test() {
+
+  const questions = class10Questions[activeClass10Subject];
+
+  let score = 0;
+  let attempted = 0;
+
+  questions.forEach((q,i) => {
+
+    const selected = document.querySelector(
+      'input[name="class10q'+i+'"]:checked'
+    );
+
+    if(selected) {
+      attempted++;
+      if(Number(selected.value) === q.a) {
+        score++;
+      }
+    }
+
+  });
+
+  const percentage = Math.round(
+    (score/questions.length)*100
+  );
+
+  const result = document.getElementById("class10Result");
+
+  result.style.display="block";
+
+  result.innerHTML = `
+    <h2>🎉 आपका रिजल्ट</h2>
+    <h3>${class10Names[activeClass10Subject]} टेस्ट</h3>
+    <h1 style="color:#315efb;font-size:42px">
+      ${score} / ${questions.length}
+    </h1>
+    <p>सही उत्तर: ${score}</p>
+    <p>गलत उत्तर: ${attempted-score}</p>
+    <p>छोड़े गए प्रश्न: ${questions.length-attempted}</p>
+    <h3>Percentage: ${percentage}%</h3>
+    <h3>${percentage>=80?"बहुत अच्छा! 🌟":percentage>=50?"अच्छा प्रयास! 👍":"और अभ्यास करें! 💪"}</h3>
+  `;
+
+  result.scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+function closeClass10Test() {
+  document.getElementById("class10TestArea").style.display="none";
+  document.getElementById("class10test").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+</script>
+<!-- CLASS 10TH ONLINE TEST SECTION END -->
+</body></html>
