@@ -399,4 +399,49 @@ function closeClass10Test() {
 }
 </script>
 <!-- CLASS 10TH ONLINE TEST SECTION END -->
+ 
+<!-- CMC LOGO AUTO INSTALL CODE -->
+<style>
+.brand .logo {
+    display: none !important;
+}
+
+.brand .cmc-new-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid #d8b44a;
+    padding: 2px;
+    flex-shrink: 0;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll(".brand").forEach(function(brand) {
+
+        if (brand.querySelector(".cmc-new-logo")) return;
+
+        const logo = document.createElement("img");
+
+        logo.src = "cmc-logo.webp";
+        logo.alt = "CMC Computer Education Logo";
+        logo.className = "cmc-new-logo";
+
+        const oldLogo = brand.querySelector(".logo");
+
+        if (oldLogo) {
+            oldLogo.replaceWith(logo);
+        } else {
+            brand.prepend(logo);
+        }
+
+    });
+
+});
+</script>
+<!-- CMC LOGO AUTO INSTALL CODE END -->
 </body></html>
